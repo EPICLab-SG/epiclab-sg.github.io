@@ -1,4 +1,10 @@
 items:
+  - date: "Dec 2026"
+    date_sort: "2026-12-20"
+    text: "QuadraSHAP has been accepted at ICLR 2027!"
+    link_text: "QuadraSHAP"
+    link_url: "https://arxiv.org/abs/2605.05870"
+
   - date: "Sep 2026"
     date_sort: "2026-09-24"
     text: One of our papers has been accepted at NeurIPS 2026!
