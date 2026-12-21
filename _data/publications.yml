@@ -1,6 +1,25 @@
 items:
 
   # --------------------
+  # 2027
+  # --------------------
+  - year: 2027
+    category: published
+    title: "QuadraSHAP: Stable and Scalable Shapley Values for Product Games via Gauss–Legendre Quadrature"
+    authors:
+      - "Majid Mohammadi"
+      - "Grigory Reznikov"
+      - "Pavel Sinitcyn"
+      - "Krikamol Muandet"
+      - "Siu Lun Chau"
+    highlight_authors:
+      - "Siu Lun Chau"
+    venue:
+      - "International Conference on Learning Representations (ICLR) 2027"
+    links:
+      pdf: https://arxiv.org/pdf/2605.05870
+
+  # --------------------
   # 2026
   # --------------------
   - year: 2026
@@ -85,22 +104,6 @@ items:
       - "Annual Conference on Neural Information Processing Systems (NeurIPS) 2026"
     links:
       pdf: https://arxiv.org/pdf/2505.16516
-
-  - year: 2026
-    category: preprint
-    title: "QuadraSHAP: Stable and Scalable Shapley Values for Product Games via Gauss–Legendre Quadrature"
-    authors:
-      - "Majid Mohammadi"
-      - "Grigory Reznikov"
-      - "Pavel Sinitcyn"
-      - "Krikamol Muandet"
-      - "Siu Lun Chau"
-    highlight_authors:
-      - "Siu Lun Chau"
-    venue:
-      - "Arxiv 2026"
-    links:
-      pdf: https://arxiv.org/pdf/2605.05870
 
   - year: 2026
     category: published
