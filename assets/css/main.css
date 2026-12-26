@@ -23,21 +23,21 @@
     --border: rgba(0, 0, 0, 0.12);
     --link: #0a66c2;
 
-    --wrap: 760px;
+    --wrap: 1140px;
+    --ink: #0e2144;
+    --accent: #ff8626;
+    --rule: #dae1ea;
     --pad: 22px;
 
-    --header-bg: #000021;
-    --header-border: #002147;
 }
 
 /* -----------------------
    3) Base Typography
 ----------------------- */
-html, body {
-    height: 100%;
-}
-
 body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
     background: #fff;
@@ -74,6 +74,9 @@ h3 {
 /* -----------------------
    4) Layout
 ----------------------- */
+main { flex: 1 0 auto; min-width: 0; }
+.site-header, .site-footer { flex-shrink: 0; }
+
 .wrapper {
     max-width: var(--wrap);
     margin: 0 auto;
@@ -118,9 +121,9 @@ li {
    7) Header / Navigation
 ----------------------- */
 .site-header {
-    background-color: var(--header-bg);
-    border-bottom: 1px solid var(--header-border);
-    padding: 14px 0;
+    background: white;
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 0;
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -129,15 +132,10 @@ li {
 .site-header .wrapper {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
 }
 
-.site-title {
-    font-size: 20px;
-    font-weight: 600;
-    color: white;
-    text-decoration: none;
-}
+.lab-brand img { display: block; }
 
 .site-nav {
     display: flex;
@@ -151,17 +149,16 @@ li {
 }
 
 .site-nav .page-link {
-    color: rgba(255, 255, 255, 0.85);
-    font-weight: 500;
+    color: var(--ink);
+    font-size: 15px;
     padding: 4px 8px;
-    border-radius: 6px;
-    transition: background-color 0.2s ease;
 }
-
-.site-nav .page-link:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    color: white;
+.site-nav .page-link:hover { color: #a64100; }
+.site-nav .page-link[aria-current="page"] {
+    text-decoration: underline var(--accent) 2px;
+    text-underline-offset: 8px;
 }
+.menu-icon svg path { fill: var(--ink); }
 
 /* Hamburger button */
 .menu-icon {
@@ -215,7 +212,6 @@ li {
     }
 
     .site-nav .trigger a.page-link {
-        color: #333;
         padding: 8px 10px;
         display: block;
     }
@@ -225,11 +221,94 @@ li {
    9) Footer
 ----------------------- */
 .site-footer {
-    border-top: 1px solid var(--border);
-    padding: 26px 0;
-    margin-top: 40px;
-    color: var(--muted);
-    font-size: 14px;
+    border-top: 1px solid var(--rule);
+    padding: 24px 0;
+    margin-top: 48px;
+    color: #566782;
+    font: .875rem/1.5 'Lato', system-ui, sans-serif;
+}
+.site-footer .wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 30px;
+}
+
+/* Shared page typography and navigation */
+.home, .page-intro, .page-body {
+  font: 1rem/1.6 'Lato', system-ui, sans-serif;
+  color: #32435b;
+}
+:is(.home, .page-body) :where(a, p, strong) { font-size: inherit; }
+:is(.home, .page-body) a { color: #145b9a; font-weight: 700; }
+:is(summary, button, a):focus-visible { outline: 3px solid #db6912; outline-offset: 4px; }
+main [id] { scroll-margin-top: 92px; }
+.page-intro {
+  background: var(--ink);
+  color: white;
+  padding: clamp(28px, 3vw, 40px) 0 clamp(20px, 2vw, 28px);
+}
+.page-intro h1 {
+  font: 500 clamp(2.35rem, 4.55vw, 3.68rem)/1.1 Georgia, serif;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+.page-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(20px, 3vw, 40px);
+  margin-top: 16px;
+}
+.page-jumps a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #e1e9f4;
+  padding: 5px 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.page-jumps a:hover { color: #ffab63; text-underline-offset: 4px; }
+.page-jumps span { color: #ffab63; font-variant-numeric: tabular-nums; }
+.page-body { margin-top: clamp(30px, 3.6vw, 46px); }
+
+.home h2, .page-body h2 {
+  font: 500 2.05rem/1.2 Georgia, serif;
+  letter-spacing: -.025em;
+  color: var(--ink);
+  text-align: left;
+  margin: 0 0 18px;
+}
+:is(.home, .page-body) details { border-top: 1px solid var(--rule); }
+:is(.home, .page-body) summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 700;
+}
+:is(.home, .page-body) summary::-webkit-details-marker { display: none; }
+:is(.home, .page-body) summary::after {
+  content: '';
+  flex: none;
+  margin: 0 5px 4px auto;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+:is(.home, .page-body) details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+:is(.home, .page-body) summary:hover, :is(.home, .page-body) details[open] summary { color: #a54100; }
+
+@media (max-width: 800px) {
+  .lab-brand img { width: 108px; height: auto; }
+  .home h2, .page-body h2 { font-size: 1.8rem; }
+  .page-jumps { margin-top: 12px; gap: 0 20px; }
+  .page-jumps a { font-size: .94rem; padding: 7px 0; }
+  .site-footer { margin-top: 32px; padding: 20px 0; }
 }
 
 /* -----------------------
@@ -284,14 +363,4 @@ blockquote {
 
 .hidden {
     display: none;
-}
-
-.menu-icon svg path {
-    fill: rgba(255, 255, 255, 0.85);
-}
-
-@media (max-width: 768px) {
-    .menu-icon svg path {
-        fill: #ffffff;
-    }
 }

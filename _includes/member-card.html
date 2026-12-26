@@ -1,61 +1,54 @@
-<!-- _includes/member-card.html -->
-<div class="team-member">
-  <div class="member-photo">
-    <img
-      alt="{{ include.member.name | escape }}"
-      src="{{ include.member.photo | relative_url }}"
-    />
-  </div>
-
-  <h4>{{ include.member.name }}</h4>
-
-  <div class="member-current-position">
-    <span class="member-role">{{ include.member.role | escape }}</span>
-  </div>
-
-  {% if include.member.subtitle %}
-    <p class="member-subtitle">{{ include.member.subtitle | escape }}</p>
-  {% endif %}
-
-  {% if include.member.previous_affiliations or include.member.topics %}
-    <div class="member-meta">
-      {% if include.member.previous_affiliations %}
-        <div class="member-meta-group">
-          <span class="member-meta-label">Previously</span>
-          <div class="member-meta-content member-meta-list">
-            {% for affiliation in include.member.previous_affiliations %}
-              <span>{% if affiliation.degree %}{{ affiliation.degree | escape }} · {% endif %}{{ affiliation.institution | escape }}</span>
-            {% endfor %}
-          </div>
-        </div>
-      {% endif %}
-
-      {% if include.member.topics %}
-        <div class="member-meta-group">
-          <span class="member-meta-label">Research</span>
-          <span class="member-meta-content">{% for topic in include.member.topics %}{{ topic | escape }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span>
+{% assign member = include.member %}
+{% assign role = member.role %}
+{% if role == "PI" %}{% assign role = "Principal investigator" %}{% endif %}
+<article class="team-member">
+  <header>
+    {% if member.photo %}
+      <img class="member-photo" src="{{ member.photo | relative_url }}" alt="" width="96" height="96" loading="lazy">
+    {% endif %}
+    <div>
+      <h3>{{ member.name | escape }}</h3>
+      <p class="member-role">{{ role | escape }}</p>
+      {% if member.subtitle %}<p class="member-subtitle">{{ member.subtitle | escape }}</p>{% endif %}
+      {% if member.email or member.links.website or member.links.linkedin %}
+        <div class="member-links">
+          {% if member.email %}
+            <a href="mailto:{{ member.email | escape }}" aria-label="Email {{ member.name | escape }}">Email</a>
+          {% endif %}
+          {% if member.links.website %}
+            <a href="{{ member.links.website | escape }}" aria-label="Website of {{ member.name | escape }}" target="_blank" rel="noopener">Website</a>
+          {% endif %}
+          {% if member.links.linkedin %}
+            <a href="{{ member.links.linkedin | escape }}" aria-label="LinkedIn profile of {{ member.name | escape }}" target="_blank" rel="noopener">LinkedIn</a>
+          {% endif %}
         </div>
       {% endif %}
     </div>
+  </header>
+
+  {% if member.topics.size > 0 %}
+    <div class="member-topics">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.5"/>
+        <path d="M15.5 15.5 22 22M6 12l3-3 2.5 2 3-4"/>
+      </svg>
+      <p>{{ member.topics | join: " · " | escape }}</p>
+    </div>
   {% endif %}
 
-  <div class="member-links">
-    {% if include.member.email %}
-      <a class="small-link" href="mailto:{{ include.member.email }}">
-        <i class="fa fa-envelope"></i>
-      </a>
-    {% endif %}
-
-    {% if include.member.links.linkedin %}
-      <a class="small-link" href="{{ include.member.links.linkedin }}" target="_blank" rel="noopener">
-        <i class="fa fa-linkedin"></i>
-      </a>
-    {% endif %}
-
-    {% if include.member.links.website %}
-      <a class="small-link" href="{{ include.member.links.website }}" target="_blank" rel="noopener">
-        <i class="fa fa-globe"></i>
-      </a>
-    {% endif %}
-  </div>
-</div>
+  {% if member.previous_affiliations.size > 0 %}
+    <div class="member-background">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M1.5 9 12 4l10.5 5L12 14 1.5 9Z M5.5 11v5.5q6.5 5.5 13 0V11 M22.5 9v6"/>
+      </svg>
+      <ul aria-label="Academic background">
+        {% for affiliation in member.previous_affiliations %}
+          <li>
+            {% if affiliation.degree %}{{ affiliation.degree | escape }}, {% endif %}<strong>{{ affiliation.institution | escape }}</strong>
+            {% if affiliation.award %}<span>{{ affiliation.award | escape }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+</article>

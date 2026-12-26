@@ -1,11 +1,9 @@
 <!-- nav.html -->
 <header class="site-header">
   <div class="wrapper">
-    {% if page.home %}
-      <a class="lab-brand" href="{{ '/' | relative_url }}" aria-label="EPIC Lab home">
-        <img src="{{ '/assets/image/logo/EPIC_Lab_Logo.png' | relative_url }}" alt="EPIC Lab" width="126" height="51">
-      </a>
-    {% endif %}
+    <a class="lab-brand" href="{{ '/' | relative_url }}" aria-label="EPIC Lab home">
+      <img src="{{ '/assets/image/logo/EPIC_Lab_Logo.png' | relative_url }}" alt="EPIC Lab" width="126" height="51">
+    </a>
     <nav class="site-nav" aria-label="Main navigation">
 
       <!-- Hamburger (mobile) -->
@@ -26,9 +24,9 @@
       <!-- Menu links -->
       <div class="trigger" id="site-nav-menu">
         <a class="page-link" href="{{ '/index.html' | relative_url }}"{% if page.home %} aria-current="page"{% endif %}><b>Home</b></a>
-        <a class="page-link" href="{{ '/team.html' | relative_url }}"><b>Team</b></a>
-        <a class="page-link" href="{{ '/publications.html' | relative_url }}"><b>Publications</b></a>
-        <a class="page-link" href="{{ '/roles.html' | relative_url }}"{% if page.url == '/roles.html' %} aria-current="page"{% endif %}><b>Principles</b></a>
+        <a class="page-link" href="{{ '/team.html' | relative_url }}"{% if page.page_key == 'team' %} aria-current="page"{% endif %}><b>Team</b></a>
+        <a class="page-link" href="{{ '/publications.html' | relative_url }}"{% if page.page_key == 'publications' %} aria-current="page"{% endif %}><b>Publications</b></a>
+        <a class="page-link" href="{{ '/roles.html' | relative_url }}"{% if page.page_key == 'principles' %} aria-current="page"{% endif %}><b>Principles</b></a>
       </div>
 
     </nav>

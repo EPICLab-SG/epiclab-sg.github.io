@@ -2,58 +2,63 @@
 layout: default
 title: Team - EPIC Lab
 permalink: /team.html
+page_key: team
+custom_css: /assets/css/team.css
 ---
 
-<div class="wrapper">
-  <div class="team-section">
-    <h2 class="section-title">Current Members</h2>
+{% assign members = site.data.members %}
+<header class="page-intro">
+  <div class="wrapper">
+    <h1>Team</h1>
+    <nav class="page-jumps" aria-label="Team sections">
+      <a href="#current">Current members</a>
+      {% if members.alumni.size > 0 %}
+        <a href="#alumni">Alumni</a>
+      {% endif %}
+      {% if members.visitors.size > 0 %}
+        <a href="#visitors">Visitors</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
 
+<div class="wrapper page-body">
+  <section class="team-section" id="current" aria-labelledby="current-title">
+    <h2 id="current-title">Current members</h2>
     <div class="team-grid">
-      {% for m in site.data.members.current %}
+      {% for m in members.current %}
         {% include member-card.html member=m %}
       {% endfor %}
     </div>
-  </div>
+  </section>
 
-  {% if site.data.members.alumni and site.data.members.alumni.size > 0 %}
-  <div class="team-section">
-    <h2 class="section-title">Alumni</h2>
-
-    <div class="team-grid">
-      {% for m in site.data.members.alumni %}
-        {% include member-card.html member=m %}
-      {% endfor %}
-    </div>
-  </div>
+  {% if members.alumni.size > 0 %}
+    <section class="team-section" id="alumni" aria-labelledby="alumni-title">
+      <h2 id="alumni-title">Alumni</h2>
+      <div class="team-grid">
+        {% for m in members.alumni %}
+          {% include member-card.html member=m %}
+        {% endfor %}
+      </div>
+    </section>
   {% endif %}
 
-  {% if site.data.members.visitors and site.data.members.visitors.size > 0 %}
-  <div class="team-section visitors-section">
-    <h2 class="section-title">Visitors</h2>
-
-    <ul class="visitor-list">
-      {% for visitor in site.data.members.visitors %}
-        <li class="visitor-item">
-          <div class="visitor-details">
+  {% if members.visitors.size > 0 %}
+    <section class="team-section" id="visitors" aria-labelledby="visitors-title">
+      <h2 id="visitors-title">Visitors</h2>
+      <ul class="visitor-list">
+        {% for visitor in members.visitors %}
+          <li>
+            {% if visitor.visit %}<span class="visitor-date">{{ visitor.visit | escape }}</span>{% endif %}
             {% if visitor.website %}
-              <a class="visitor-name" href="{{ visitor.website }}" target="_blank" rel="noopener">
-                {{ visitor.name | escape }}
-              </a>
+              <a class="visitor-name" href="{{ visitor.website | escape }}" target="_blank" rel="noopener">{{ visitor.name | escape }}</a>
             {% else %}
               <strong class="visitor-name">{{ visitor.name | escape }}</strong>
             {% endif %}
-
-            {% if visitor.description %}
-              <span class="visitor-description">— {{ visitor.description | escape }}</span>
-            {% endif %}
-          </div>
-
-          {% if visitor.visit %}
-            <span class="visitor-date">{{ visitor.visit | escape }}</span>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  </div>
+            {% if visitor.description %}<span class="visitor-description">{{ visitor.description | escape }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
   {% endif %}
 </div>

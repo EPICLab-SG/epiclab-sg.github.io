@@ -1,37 +1,4 @@
 /* Homepage only */
-:root {
-  --wrap: 1140px;
-  --ink: #0e2144;
-  --accent: #ff8626;
-  --rule: #dae1ea;
-}
-
-.site-header {
-  background: white;
-  border-color: var(--rule);
-  padding: 12px 0;
-}
-.site-header .wrapper { justify-content: space-between; }
-.lab-brand img { display: block; }
-.site-nav .page-link, .site-nav .page-link:hover {
-  color: var(--ink);
-  font-size: 15px;
-}
-.site-nav .page-link:hover { color: #a64100; }
-.site-nav .page-link[aria-current="page"] {
-  text-decoration: underline var(--accent) 2px;
-  text-underline-offset: 8px;
-}
-.menu-icon svg path { fill: var(--ink); }
-
-.home {
-  font: 1rem/1.6 'Lato', system-ui, sans-serif;
-  color: #32435b;
-}
-.home :is(a, p, strong) { font-size: inherit; }
-.home a { color: #145b9a; font-weight: 700; }
-.home :is(summary, a):focus-visible { outline: 3px solid #db6912; outline-offset: 4px; }
-.home :is(section, header) { scroll-margin-top: 90px; }
 #bio {
   color: white;
   background: var(--ink);
@@ -85,37 +52,7 @@
   gap: clamp(34px, 6vw, 85px);
   margin-block: 46px;
 }
-.home h2, .home .gallery-title {
-  font: 500 2.05rem/1.2 Georgia, serif;
-  letter-spacing: -.025em;
-  color: var(--ink);
-  text-align: left;
-  margin: 0 0 18px;
-}
-.home details { border-top: 1px solid var(--rule); }
-.home summary {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 17px 0;
-  cursor: pointer;
-  color: var(--ink);
-  font-weight: 700;
-}
-.home summary::-webkit-details-marker { display: none; }
-.home summary::after {
-  content: '';
-  flex: none;
-  margin: 0 5px 4px auto;
-  width: 8px;
-  height: 8px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-.home details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
-.home summary:hover, .home details[open] summary { color: #a54100; }
-#research summary { font-size: 1.13rem; }
+#research summary { font-size: 1.13rem; line-height: 1.4; text-wrap: balance; }
 #research summary span {
   color: #ae4700;
   font: 600 .84rem ui-monospace, monospace;
@@ -162,10 +99,6 @@
   opacity: 0;
   visibility: hidden;
   transition: opacity .7s, visibility .7s;
-  text-align: center;
-  font-size: .95rem;
-  color: #ccdbef;
-  letter-spacing: .035em;
 }
 .reel-scenes .current { opacity: 1; visibility: visible; }
 .reel-scenes svg { margin-bottom: 8px; }
@@ -216,8 +149,6 @@
   #bio .wrapper { grid-template-columns: 1fr; gap: 24px; max-width: 560px; }
   #bio p { max-width: 36rem; font-size: 1.05rem; }
   #bio h1 { font-size: clamp(1.8rem, 7.75vw, 3.2rem); }
-  .lab-brand img { width: 108px; height: auto; }
-  .home h2, .home .gallery-title { font-size: 1.8rem; }
   #research summary { font-size: 1.04rem; gap: 10px; }
   #news li { grid-template-columns: 1fr; gap: 3px; }
   .partners img { max-width: 45%; object-fit: contain; }

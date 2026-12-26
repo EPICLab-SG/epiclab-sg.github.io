@@ -1,107 +1,42 @@
-/* Page-specific styles for the lab's roles and principles. */
-.roles-page {
-    padding-top: 38px;
-    padding-bottom: 12px;
-}
-
-.roles-page p,
-.roles-page li,
-.roles-page a,
-.roles-page strong,
-.roles-page summary {
-    font-size: 15px;
-}
-
-.roles-intro h1 {
-    color: var(--header-border);
-    margin-bottom: 20px;
-}
-
-.roles-contents {
-    background: #f5f8fc;
-    border-left: 3px solid var(--link);
-    margin: 26px 0 32px;
-    padding: 18px 20px;
-}
-
-.roles-contents p {
-    margin-bottom: 8px;
-}
-
-.roles-contents ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-    list-style: none;
-    margin: 0;
-}
-
-.roles-contents li {
-    margin: 0;
-}
-
-.roles-contents a {
-    display: inline-block;
-    padding: 5px 0;
-}
-
 .role-section {
-    border-top: 1px solid var(--border);
-    padding-top: 26px;
-    margin-top: 30px;
-    scroll-margin-top: 86px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.95fr);
+  column-gap: clamp(32px, 5vw, 70px);
+  scroll-margin-top: 100px;
 }
-
-.role-section h2 {
-    color: var(--header-border);
-    margin-top: 0;
-    margin-bottom: 18px;
+.role-section + .role-section {
+  border-top: 1px solid var(--rule);
+  margin-top: 32px;
+  padding-top: 32px;
 }
-
-.role-section li {
-    margin-bottom: 10px;
+.role-section h2 { text-wrap: balance; }
+.role-section h2 span {
+  display: block;
+  margin-top: 6px;
+  color: #566782;
+  font: 400 1rem/1.5 'Lato', system-ui, sans-serif;
+  letter-spacing: normal;
 }
-
-.roles-note {
-    background: #f5f8fc;
-    border-left: 3px solid var(--link);
-    padding: 16px 20px;
-    margin-top: 20px;
+.role-section p { text-wrap: pretty; }
+.role-section p:last-child { margin-bottom: 0; }
+.role-section > h2 + div > p { margin-bottom: 8px; }
+.role-section strong { color: var(--ink); }
+.role-section li { margin-block: 10px; }
+.role-section li::marker { color: #ae4700; }
+.role-section details > :last-child { margin-bottom: 0; }
+.role-practices summary { font-size: 1.1rem; }
+.role-practices details[open] { padding-bottom: 18px; }
+.role-practices details:last-child { border-bottom: 1px solid var(--rule); }
+.role-section details.role-responsibilities { border: 0; }
+.role-section .role-responsibilities summary {
+  width: fit-content;
+  min-height: 44px;
+  padding: 6px 0;
+  color: #145b9a;
 }
-
-.roles-practice {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    margin: 12px 0;
-}
-
-.roles-practice summary {
-    color: var(--header-border);
-    cursor: pointer;
-    font-weight: 600;
-    padding: 15px 18px;
-}
-
-.roles-practice summary:hover {
-    background: #f5f8fc;
-}
-
-.roles-practice-body {
-    padding: 0 18px 4px;
-}
-
-.roles-page a:focus-visible,
-.roles-practice summary:focus-visible {
-    outline: 2px solid var(--link);
-    outline-offset: 4px;
-}
-
-@media (max-width: 480px) {
-    .roles-page {
-        padding-top: 28px;
-    }
-
-    .roles-intro h1 {
-        font-size: 1.9rem;
-    }
+@media (max-width: 800px) {
+  .role-section { grid-template-columns: 1fr; }
+  .role-section + .role-section { margin-top: 24px; padding-top: 24px; }
+  .role-practices { margin-top: 20px; }
+  .role-practices summary { font-size: 1rem; }
 }

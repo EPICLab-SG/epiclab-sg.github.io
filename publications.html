@@ -2,140 +2,55 @@
 layout: default
 title: Publications - EPIC Lab
 permalink: /publications
+page_key: publications
+custom_css: /assets/css/publications.css
 ---
 
-<style>
-    /* 紧凑型出版物样式 */
-    .publications-compact {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+{% assign pubs = site.data.publications.items | sort: "year" | reverse %}
+{% assign categories = "preprint,published,workshop" | split: "," %}
+{% assign category_titles = "Preprints,Accepted & published papers,Workshop contributions" | split: "," %}
 
-    .publication-category {
-      margin-bottom: 25px;
-    }
+<header class="page-intro">
+  <div class="wrapper">
+    <div class="publications-heading">
+      <h1>Publications</h1>
+      <label class="paper-search" hidden>
+        <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="8" cy="8" r="6"></circle>
+          <path d="m12.5 12.5 5.5 5.5"></path>
+        </svg>
+        <input type="search" aria-label="Search publications by title, author, venue or year"
+               placeholder="Title, author, venue or year">
+      </label>
+    </div>
+    <nav class="page-jumps publication-jumps" aria-label="Publication categories">
+      {% for category in categories %}
+        {% assign category_pubs = pubs | where: "category", category %}
+        {% if category_pubs.size > 0 %}
+          <a href="#category-{{ category }}">{{ category_titles[forloop.index0] | escape }} <span>{{ category_pubs.size }}</span></a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </div>
+</header>
 
-    .category-heading {
-      font-size: 1.5em;
-      color: #2c3e50;
-      border-bottom: 2px solid #3498db;
-      padding-bottom: 5px;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .category-count {
-      font-size: 0.7em;
-      color: #666;
-      font-weight: 400;
-    }
-
-    .publication-number {
-      color: #a6530b;
-      font-weight: 500;
-      margin-right: 0.15em;
-      white-space: nowrap;
-    }
-
-    .publication-item-compact {
-      margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #eee;
-    }
-
-    .publication-item-compact:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .publication-title {
-      font-size: 1.05em;
-      font-weight: 600;
-      margin: 0 0 4px 0;
-      color: #2c3e50;
-      line-height: 1.3;
-    }
-
-    .publication-authors {
-      font-size: 0.95em;
-      color: #555;
-      margin: 0 0 4px 0;
-      font-style: italic;
-      line-height: 1.3;
-    }
-
-    .publication-venue {
-      font-size: 0.9em;
-      color: #666;
-      margin: 0 0 6px 0;
-      font-weight: 500;
-      line-height: 1.3;
-    }
-
-    .publication-links-compact {
-      font-size: 0.85em;
-    }
-
-    .pub-link {
-      display: inline-block;
-      margin-right: 12px;
-      color: #3498db;
-      text-decoration: none;
-      padding: 2px 6px;
-      border-radius: 3px;
-      background: #f0f7ff;
-    }
-
-    .pub-link:hover {
-      background: #3498db;
-      color: white;
-    }
-
-    .pub-link i {
-      margin-right: 3px;
-    }
-
-    /* 分隔线样式 */
-    .separator {
-      height: 1px;
-      background: #eee;
-      margin: 8px 0;
-    }
-
-    /* 无边框版本 */
-    .publication-item-noborder {
-      margin-bottom: 10px;
-      padding: 8px 0;
-    }
-
-    /* 更紧凑的无边框版本 */
-    .publication-item-ultra-compact {
-      margin-bottom: 8px;
-      padding: 0;
-    }
-  </style>
-
-<div class="wrapper">
-  <div class="publications-compact">
-
-    {% assign pubs = site.data.publications.items | sort: "year" | reverse %}
-    {% assign categories = "preprint,published,workshop" | split: "," %}
-    {% assign category_titles = "Preprints,Accepted & Published Papers,Workshop Contributions" | split: "," %}
-    {% assign counter = pubs | size %}
-
-    {% for category in categories %}
-      {% assign category_pubs = pubs | where: "category", category %}
-      {% if category_pubs.size > 0 %}
-      <section class="publication-category" aria-labelledby="category-{{ category }}">
-        <h2 class="category-heading" id="category-{{ category }}">{{ category_titles[forloop.index0] }} <span class="category-count">({{ category_pubs.size }})</span></h2>
-
+<div class="wrapper page-body">
+  <div class="paper-results">
+    <span role="status"></span>
+    <button type="button" hidden>Clear search</button>
+  </div>
+  {% assign counter = pubs | size %}
+  {% for category in categories %}
+    {% assign category_pubs = pubs | where: "category", category %}
+    {% if category_pubs.size > 0 %}
+      <section class="publication-category" id="category-{{ category }}" aria-labelledby="heading-{{ category }}">
+        <h2 id="heading-{{ category }}">{{ category_titles[forloop.index0] | escape }}</h2>
         {% for p in category_pubs %}
           {% include pub-item.html pub=p number=counter %}
           {% assign counter = counter | minus: 1 %}
         {% endfor %}
       </section>
-      {% endif %}
-    {% endfor %}
-
-  </div>
+    {% endif %}
+  {% endfor %}
 </div>
+<script src="{{ '/assets/js/publications.js' | relative_url }}" defer></script>

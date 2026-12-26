@@ -34,7 +34,7 @@ items:
     highlight_authors:
       - "Siu Lun Chau"
     venue:
-      - "Arxiv 2026"
+      - "arXiv 2026"
     links:
       pdf: https://arxiv.org/abs/2610.11289
 
@@ -48,7 +48,7 @@ items:
       - "Kaizheng Wang"
       - "Siu Lun Chau"
     venue:
-      - "Arxiv 2026"
+      - "arXiv 2026"
     links:
       pdf: https://arxiv.org/abs/2609.34285
 
@@ -186,7 +186,7 @@ items:
     highlight_authors:
       - "Siu Lun Chau"
     venue:
-      - "Arxiv 2026"
+      - "arXiv 2026"
     links:
       pdf: http://arxiv.org/abs/2603.05175
       code: https://github.com/muandet-lab/incentive-aware-ai-regulation
@@ -272,7 +272,7 @@ items:
       - "Michele Caprio"
     highlight_authors:
       - "Siu Lun Chau"
-    venue: "ArXiv 2026"
+    venue: "arXiv 2026"
     links:
       pdf: "https://arxiv.org/abs/2602.01667"
 
@@ -321,7 +321,7 @@ items:
       - "Krikamol Muandet"
     highlight_authors:
       - "Siu Lun Chau"
-    venue: "ArXiv 2025"
+    venue: "arXiv 2025"
     links:
       pdf: "https://arxiv.org/pdf/2510.04769"
 

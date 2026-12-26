@@ -1,78 +1,46 @@
-<!-- _includes/pub-item.html -->
-
 {% assign global_hi = site.pub_default_highlight_authors | default: empty %}
-{% assign local_hi  = include.pub.highlight_authors | default: empty %}
+{% assign local_hi = include.pub.highlight_authors | default: empty %}
 {% assign hi = global_hi | concat: local_hi | uniq %}
 
-<div class="publication-item-compact">
-  <h3 class="publication-title">{% if include.number %}<span class="publication-number">[{{ include.number }}]</span> {% endif %}{{ include.pub.title }}</h3>
-  {% if include.pub.authors %}
-    <p class="publication-authors">
-      {% for author in include.pub.authors %}
-        {% assign is_highlight = false %}
-        {% for h in hi %}
-          {% if h == author %}{% assign is_highlight = true %}{% endif %}
-        {% endfor %}
-        {% assign is_equal = false %}
-        {% for e in include.pub.equal_contribution %}
-          {% if e == author %}{% assign is_equal = true %}{% endif %}
-        {% endfor %}
-        {% assign is_joint_last = false %}
-        {% for last_author in include.pub.joint_last_authors %}
-          {% if last_author == author %}{% assign is_joint_last = true %}{% endif %}
-        {% endfor %}
-        {% if is_highlight %}
-          <ins>{{ author }}{% if is_equal %}*{% endif %}{% if is_joint_last %}<sup>†</sup>{% endif %}</ins>
-        {% else %}
-          {{ author }}{% if is_equal %}*{% endif %}{% if is_joint_last %}<sup>†</sup>{% endif %}
-        {% endif %}
-        {% unless forloop.last %}, {% endunless %}
+<article class="publication">
+  <span class="publication-number">[{{ include.number }}]</span>
+  <div class="paper-copy">
+    <h3>{{ include.pub.title | escape }}</h3>
+    {% if include.pub.authors %}
+      <p class="paper-authors">
+        {%- for author in include.pub.authors -%}
+          {%- if hi contains author -%}<strong>{%- endif -%}
+          {{- author | escape -}}
+          {%- if include.pub.equal_contribution contains author -%}*{%- endif -%}
+          {%- if include.pub.joint_last_authors contains author -%}<sup>†</sup>{%- endif -%}
+          {%- if hi contains author -%}</strong>{%- endif -%}
+          {%- unless forloop.last -%}, {% endunless -%}
+        {%- endfor -%}
+        {% if include.pub.equal_contribution %} <span>(* equal contribution)</span>{% endif %}
+        {% if include.pub.joint_last_authors %} <span>(† joint last authors)</span>{% endif %}
+      </p>
+    {% endif %}
+    <p class="paper-venue">
+      {{ include.pub.venue | join: ", " | escape }}
+      {% for badge in include.pub.badges %}
+        <span class="pub-badge {{ badge.class | escape }}">{{ badge.text | escape }}</span>
       {% endfor %}
-      {% if include.pub.equal_contribution %}
-        (* equal contribution)
-      {% endif %}
-      {% if include.pub.joint_last_authors %}
-        († joint last authors)
-      {% endif %}
     </p>
-  {% endif %}
-
-  <p class="publication-venue">
-    {{ include.pub.venue }}
-    {% if include.pub.badges %}
-      {% for b in include.pub.badges %}
-        <span class="pub-badge {{ b.class }}"
-          {% if b.class == "badge-spotlight" or b.class == "badge-oral" %}
-            style="color: red;"
-          {% endif %}>
-          {{ b.text }}
-        </span>
-      {% endfor %}
-    {% endif %}
-  </p>
-
-  {% if include.pub.links %}
-  <div class="publication-links-compact">
-    {% if include.pub.links.pdf %}
-      <a class="pub-link" href="{{ include.pub.links.pdf }}" target="_blank" rel="noopener">
-        <i class="fa fa-file-pdf-o"></i> PDF
-      </a>
-    {% endif %}
-    {% if include.pub.links.code %}
-      <a class="pub-link" href="{{ include.pub.links.code }}" target="_blank" rel="noopener">
-        <i class="fa fa-code"></i> Code
-      </a>
-    {% endif %}
-    {% if include.pub.links.video %}
-      <a class="pub-link" href="{{ include.pub.links.video }}" target="_blank" rel="noopener">
-        <i class="fa fa-video-camera"></i> Video
-      </a>
-    {% endif %}
-    {% if include.pub.links.project %}
-      <a class="pub-link" href="{{ include.pub.links.project }}" target="_blank" rel="noopener">
-        <i class="fa fa-link"></i> Project
-      </a>
-    {% endif %}
   </div>
+  {% assign links = include.pub.links %}
+  {% if links.pdf or links.code or links.video or links.project %}
+    <div class="paper-links">
+      {% assign resources = "pdf,code,video,project" | split: "," %}
+      {% for resource in resources %}
+        {% if links[resource] %}
+          {% assign label = resource | capitalize %}
+          {% if resource == "pdf" %}
+            {% assign label = "Paper" %}
+            {% if links.pdf contains "/pdf/" or links.pdf contains ".pdf" %}{% assign label = "PDF" %}{% endif %}
+          {% endif %}
+          <a href="{{ links[resource] | escape }}" target="_blank" rel="noopener" aria-label="{{ label }} for {{ include.pub.title | escape }}">{{ label }} <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      {% endfor %}
+    </div>
   {% endif %}
-</div>
+</article>
