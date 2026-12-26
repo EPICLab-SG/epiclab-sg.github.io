@@ -1,0 +1,31 @@
+<figure class="research-reel" aria-label="EPIC research illustrations">
+  <img class="reel-fallback" src="{{ '/assets/image/uncertainty.svg' | relative_url }}" alt="A prediction curve with a band that narrows near observations">
+  <div class="reel-content" hidden>
+    <div class="reel-scenes">
+      <div>
+        <svg viewBox="0 0 500 260" role="img" aria-label="As observations appear, the prediction curve bends towards them and the uncertainty band narrows nearby."></svg>
+        <span>Gaussian processes</span>
+      </div>
+      <div hidden>
+        <svg viewBox="0 0 500 260" role="img" aria-label="Each point in the triangle assigns probabilities to three outcomes. The shaded region narrows as some assignments are ruled out. The orange point shows one possibility."></svg>
+        <span>Credal sets</span>
+      </div>
+      <div hidden>
+        <svg viewBox="0 0 500 260" role="img" aria-label="Three players create value only when all three work together. Each contributes equally, so each receives one third."></svg>
+        <span>Shapley values</span>
+      </div>
+      <div hidden>
+        <svg viewBox="0 0 500 260" role="img" aria-label="She opened the… could end with door, book or another word. Adding “With a key” narrows the blue probability intervals and favours door. The orange dots show one possible prediction."></svg>
+        <span>Language model uncertainty</span>
+      </div>
+    </div>
+    <div class="reel-controls" role="group" aria-label="Choose an illustration">
+      <button type="button" aria-label="Gaussian processes" aria-pressed="true"></button>
+      <button type="button" aria-label="Credal sets" aria-pressed="false"></button>
+      <button type="button" aria-label="Shapley values" aria-pressed="false"></button>
+      <button type="button" aria-label="Language model uncertainty" aria-pressed="false"></button>
+      <button type="button" class="reel-play" aria-label="Pause animation"></button>
+    </div>
+  </div>
+</figure>
+<script src="{{ '/assets/js/research-animation.js' | relative_url }}" defer></script>

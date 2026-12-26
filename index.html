@@ -2,191 +2,62 @@
 layout: default
 title: EPIC Lab - Home
 permalink: /index
+home: true
+custom_css: /assets/css/home.css
 ---
 
-<style>
-    .lab-title {
-        margin-bottom: 4px; /* tight gap below title */
-    }
-
-    .lab-subtitle {
-        margin-top: 0; /* remove big default gap */
-        font-weight: normal; /* optional — looks cleaner */
-        font-size: 1.1rem; /* optional tuning */
-        text-decoration: underline;
-    }
-
-    markorange {
-        background-color: rgba(255, 153, 0, 0.51);
-        color: black;
-    }
-
-    markblue {
-        background-color: #00e1ff;
-        color: black;
-    }
-
-    markgreen {
-        background-color: #48ff00;
-        color: black;
-    }
-
-    /* --- Logos (mobile-safe) --- */
-    .logo-row {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 24px; /* space between logos */
-        flex-wrap: wrap; /* ✅ allow wrapping on small screens */
-        row-gap: 14px; /* ✅ nicer spacing when wrapped */
-    }
-
-    .logo-row img {
-        height: 80px; /* desktop logo height */
-        width: auto;
-        display: block;
-        max-width: 100%; /* ✅ never overflow container */
-        object-fit: contain;
-    }
-
-    @media (max-width: 768px) {
-        .logo-row {
-            gap: 14px;
-        }
-
-        .logo-row img {
-            height: 42px; /* ✅ smaller on mobile */
-        }
-    }
-
-    @media (max-width: 380px) {
-        .logo-row img {
-            height: 36px; /* ✅ very small phones */
-        }
-    }
-</style>
-
-
-<div class="wrapper">
-    <div class="bio" id="bio">
-        <div class="logo-container">
-            <!--      <img alt="EPIC Lab Logo" src="{{ '/assets/image/logo/EPIC_Lab_Logo.png' | relative_url }}" class="home-logo" />-->
-            <div class="institution-info">
-                <br>
-                <h1 class="lab-title">Epistemic Intelligence &amp; Computation Lab</h1>
-                <h2 class="lab-subtitle">
-                    <a href="https://www.ntu.edu.sg/computing/">
-                        College of Computing and Data Science, Nanyang Technological University, Singapore
-                    </a>
-                </h2>
-            </div>
-        </div>
-
-        <br>
-        <div class="logo-row">
-            <img src="assets/image/logo/EPIC_Lab_Logo.png" alt="EPIC Lab Logo">
-            <img src="assets/image/logo/CCDS_logo.png" alt="CCDS Logo">
-            <img src="assets/image/logo/NTU_Logo.png" alt="NTU Logo">
-        </div>
-        <br>
-
-        <div class="bio-body">
-            <p style="text-align: justify;">
-                The Epistemic Intelligence & Computation (EPIC) Lab is dedicated to advancing the principles necessary
-                to
-                developing epistemically intelligent systems, i.e. machine learning systems that can recognise, reason
-                about,
-                and communicate the limits of their knowledge.
-
-                To achieve this, our research spans foundational theory to translational applications, focusing on
-                knowledge-level
-                uncertainty, commonly referred to as epistemic uncertainty.
-            </p>
-            <ul>
-                <li>
-                    <markorange><strong>Mathematical Foundations of Epistemic Uncertainty:</strong></markorange>
-                    We investigate the mathematical and statistical structures underlying
-                    knowledge-level uncertainty. Our work examines formal representation frameworks (e.g., single
-                    probability measures, sets of distributions, and higher-order models), principled quantification
-                    strategies (e.g., information-theoretic and discrepancy-based characterisations),
-                    methods for comparison and geometry (e.g., probability metrics and statistical distances), and
-                    procedures for empirical verification (e.g., statistical testing and model
-                    criticism). This research draws on tools from probability theory, imprecise probability, Bayesian
-                    statistics, information theory, statistical inference and testing, and cooperative game theory.
-                </li>
-                <li>
-                    <markblue><strong>Algorithms for Epistemic Uncertainty-Aware Learning:</strong></markblue>
-                    We design and analyse machine learning algorithms that explicitly model, propagate, and exploit
-                    epistemic uncertainty across the learning pipeline. Our work focuses on uncertainty-aware predictive
-                    modelling (e.g., Gaussian processes, Bayesian neural networks, credal predictors, and conformal
-                    prediction methods),
-                    structured inference under incomplete or ambiguous information (e.g., causal, counterfactual, and
-                    strategic
-                    learning), and decision-making under uncertainty (e.g., active learning and Bayesian optimisation).
-                    Emphasis is placed on statistical validity, robustness to distributional
-                    shift, computational efficiency, and principled uncertainty communication, enabling learning systems
-                    to support reliable reasoning and decision processes in open-world settings.
-
-                </li>
-                <li>
-                    <markgreen><strong>Epistemic Uncertainty-Aware AI Systems, Frameworks, and Applications:</strong>
-                    </markgreen>
-                    We operationalise our theoretical and algorithmic advances by developing uncertainty-aware AI
-                    systems and methodological frameworks for real-world deployment. Our work investigates how
-                    epistemic uncertainty can be leveraged to improve reliability, safety, and robustness in complex
-                    learning environments, with applications spanning interpretable and explainable models,
-                    out-of-distribution detection, robustness under distributional shift, incentive-aware and
-                    adversarial learning, AI safety, and foundation / language models. A central objective is the design
-                    of systems that can recognise the limits of their knowledge, adapt to novel conditions, and
-                    communicate uncertainty in a manner conducive to human oversight and decision-making.
-                </li>
-            </ul>
-        </div>
+<div class="home">
+  <header id="bio">
+    <div class="wrapper">
+      <div class="mission">
+        <a class="affiliation" href="https://www.ntu.edu.sg/computing/">NTU Singapore</a>
+        <h1>Epistemic Intelligence<br>&amp; Computation Lab</h1>
+        <p>How can AI recognise the limits of its knowledge? At EPIC, we study how machines reason about uncertainty and communicate it to people.</p>
+        <a class="report" href="{{ '/assets/documents/EPIC-Research-Summary-2026.pdf' | relative_url }}" type="application/pdf">
+          <svg width="19" height="20" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 1h9l5 5v15H3zM12 1v6h5M6 11h8M6 15h6"/>
+          </svg>
+          Research Summary 2026 <span>PDF</span>
+        </a>
+      </div>
+      {% include research-animation.html %}
     </div>
-</div>
-<div class="wrapper">
-    <div>
-        <p style="text-align: justify;">
-            <strong>Why are we doing this?</strong> We believe that, although modern machine learning systems have
-            achieved remarkable success in predictive and
-            generative tasks — demonstrating powerful abilities to model statistical variability and patterns — their
-            capacity to reason about uncertainty beyond observed data regularities remains fundamentally limited. In
-            particular, forms of uncertainty arising from ignorance, ambiguity, and broader unknown-unknowns are not
-            adequately captured by purely pattern-driven approaches. As reliance on such systems continues to grow,
-            these
-            limitations may lead to deeper structural challenges for reliability, robustness, and safety.</p>
+  </header>
 
-        <p style="text-align: justify;">
-            This gap motivates our research, which seeks to treat uncertainty as a first-class object of study rather
-            than a secondary by-product of prediction. Our goal is to develop rigorous theory and algorithms to enable
-            learning systems to represent,
-            reason
-            about, and communicate the limits of their knowledge — making uncertainty more than merely an afterthought
-            or a set
-            of error bars.</p>
+  <div class="wrapper">
+    <div class="home-columns">
+      <section id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Research areas</h2>
+        <p>A model can make a confident prediction even when the evidence is incomplete. We study the uncertainty that comes from gaps in knowledge, known as <strong>epistemic uncertainty</strong>.</p>
+        <details>
+          <summary><span aria-hidden="true">01</span> Mathematical foundations</summary>
+          <p>When the evidence supports several explanations, how should we describe what we know? We study when a single probability distribution is adequate, when we need a set of distributions, and how to express uncertainty about probabilities themselves.</p>
+          <p>We use probability theory, statistics, information theory and cooperative game theory to measure uncertainty, compare models and test their assumptions against data.</p>
+        </details>
+        <details>
+          <summary><span aria-hidden="true">02</span> Learning under uncertainty</summary>
+          <p>How should a model make predictions or choose its next action when information is missing? We design algorithms that carry uncertainty from the data through to the final decision.</p>
+          <p>Our methods include Gaussian processes, Bayesian neural networks, models that allow several plausible probability distributions and conformal prediction. We study causal and strategic reasoning, active learning and Bayesian optimisation, with an emphasis on statistical guarantees, efficiency and robustness when the data change.</p>
+        </details>
+        <details>
+          <summary><span aria-hidden="true">03</span> AI systems and applications</summary>
+          <p>How can people tell when to question an AI system’s output? We develop ways to explain predictions, detect unfamiliar inputs and communicate uncertainty in language models and other AI systems.</p>
+          <p>We investigate how systems respond to changes in their environment, including when people have incentives to influence a prediction. Our goal is to help people make safer, better-informed decisions.</p>
+        </details>
+        <a class="publications" href="{{ '/publications.html' | relative_url }}">Browse publications <span aria-hidden="true">→</span></a>
+      </section>
+
+      {% include news.html %}
     </div>
-    <p style="text-align: justify;">
-        If any of this resonates with you, feel free to reach out for collaboration. We are always excited to hear from
-        you.
-    </p>
 
-</div>
-</div>
-
-
-<!--<div class="wrapper">-->
-<!--    <div>-->
-<!--        <p style="text-align: justify;">-->
-<!--            The EPIC Lab is currently affiliated with the <a href="https://www.ntu.edu.sg/computing/">College of-->
-<!--            Computing and Data Science, Nanyang Technological-->
-<!--            University</a> in Singapore. The lab maintains strong research ties with international collaborators across-->
-<!--            the United Kingdom, the Netherlands, Germany, Hong Kong, Japan, and Australia.-->
-<!--        </p>-->
-<!--    </div>-->
-<!--</div>-->
-
-
-<div class="wrapper">
-    {% include news.html %}
     {% include gallery.html %}
+    <div class="partners">
+      {% assign pi = site.data.members.current | where: "role", "PI" | first %}
+      <p>Interested in collaborating? <a href="mailto:{{ pi.email | escape }}">Get in touch</a></p>
+      <a href="https://www.ntu.edu.sg/computing/">
+        <img src="{{ '/assets/image/logo/CCDS_logo.png' | relative_url }}" alt="College of Computing and Data Science" loading="lazy">
+        <img src="{{ '/assets/image/logo/NTU_Logo.png' | relative_url }}" alt="Nanyang Technological University, Singapore" loading="lazy">
+      </a>
+    </div>
+  </div>
 </div>

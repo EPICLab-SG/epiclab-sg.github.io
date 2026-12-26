@@ -5,6 +5,24 @@ items:
     link_text: "QuadraSHAP"
     link_url: "https://arxiv.org/abs/2605.05870"
 
+  - date: "Dec 2026"
+    date_sort: "2026-12-13"
+    text: "Siu Lun Chau gave an invited talk on explaining kernel machines with Shapley values at FIMI Down Under in Adelaide."
+    link_text: "FIMI Down Under"
+    link_url: "https://kips-lab.github.io/fimi-downunder/programme.html"
+
+  - date: "Dec 2026"
+    date_sort: "2026-12-02"
+    text: "We co-hosted EIML3, the third Workshop on Epistemic Intelligence in Machine Learning, at CISPA in St. Ingbert, Germany."
+    link_text: "EIML3"
+    link_url: "https://eiml.cc/"
+
+  - date: "Nov 2026"
+    date_sort: "2026-11-25"
+    text: "Kaizheng Wang and Siu Lun Chau presented their work on imprecise annotations and conformal prediction at NTU’s AIVP workshop."
+    link_text: "AIVP workshop"
+    link_url: "https://sites.google.com/view/aivp-foundation-models/workshop"
+
   - date: "Sep 2026"
     date_sort: "2026-09-24"
     text: One of our papers has been accepted at NeurIPS 2026!
@@ -25,15 +43,15 @@ items:
 
   - date: "Apr 2026"
     date_sort: "2026-04-08"
-    text: Congraulations to our Dr. Kaizheng Wang winning the runner-up of the 2026 BNVKI AI PhD Dissertation Award!
+    text: "Congratulations to Dr. Kaizheng Wang, runner-up for the 2026 BNVKI AI PhD Dissertation Award!"
     link_text:
     link_url: ""
 
   - date: "Feb 2026"
     date_sort: "2026-03-01"
-    text: EPIC Lab is coorganising the <a href="https://sites.google.com/view/eimlicml2026/home"> 2nd Epistemic Intelligence in Machine Learning Workshop </a> at ICML2026, check out the website for further information.
-    link_text:
-    link_url: ""
+    text: "We are co-organising the second Workshop on Epistemic Intelligence in Machine Learning at ICML 2026."
+    link_text: "second Workshop on Epistemic Intelligence in Machine Learning"
+    link_url: "https://sites.google.com/view/eimlicml2026/home"
 
   - date: "Jan 2026"
     date_sort: "2026-01-01"
@@ -50,5 +68,5 @@ items:
   - date: "Dec 2025"
     date_sort: "2025-12-09"
     text: "EPIC Lab coorganised the First workshop of Epistemic Intelligence in Machine Learning at EurIPS 2025!"
-    link_test: "First workshop of Epistemic Intelligence in Machine Learning"
+    link_text: "First workshop of Epistemic Intelligence in Machine Learning"
     link_url: "https://sites.google.com/view/eiml-eurips2025/home"

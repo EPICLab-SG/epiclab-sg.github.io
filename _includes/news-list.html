@@ -1,0 +1,15 @@
+<ul>
+  {% for n in include.items %}
+    <li>
+      <span class="news-date">{{ n.date }}</span>
+      <span>
+        {% if n.link_url != blank and n.link_text %}
+          {% capture link %}<a href="{{ n.link_url | escape }}">{{ n.link_text | escape }}</a>{% endcapture %}
+          {{ n.text | escape | replace_first: n.link_text, link }}
+        {% else %}
+          {{ n.text | escape }}
+        {% endif %}
+      </span>
+    </li>
+  {% endfor %}
+</ul>

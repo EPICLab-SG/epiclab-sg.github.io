@@ -2,13 +2,14 @@
 {% assign slides = site.data.gallery.slides | default: empty %}
 
 <div class="carousel-container">
-  <h3 class="gallery-title">{{ site.data.gallery.title | default: "Lab Gallery" }}</h3>
+  <h2 class="gallery-title">{{ site.data.gallery.title | default: "Lab Gallery" }}</h2>
 
   <div class="carousel" data-carousel>
     <div class="carousel-images" data-carousel-images>
       {% for s in slides %}
         <div class="carousel-slide">
           <img
+            loading="lazy"
             alt="{{ s.alt | escape }}"
             src="{{ s.image | relative_url }}"
           />
